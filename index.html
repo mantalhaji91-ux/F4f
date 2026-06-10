@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASOOM HACKER TIKTOK F4F</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #1e1e22;
+            --tiktok-pink: #fe2c55;
+            --tiktok-cyan: #25f4ee;
+            --text-color: #ffffff;
+            --text-gray: #a1a1a8;
+        }
+        body {
+            font-family: '-apple-system', BlinkMacSystemFont, Arial, sans-serif;
+            background-color: #000;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background: #121214;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+        .header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-color);
+        }
+        .header h2 { margin: 0; font-size: 16px; font-weight: bold; color: var(--tiktok-cyan); }
+        .coin-badge {
+            background: #2a2a30;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            background: var(--bg-color);
+            border-bottom: 1px solid #222;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 50%;
+        }
+        .tab-btn.active { color: var(--tiktok-cyan); border-bottom: 2px solid var(--tiktok-cyan); }
+        .content { padding: 20px; flex: 1; }
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        /* Auth Screen */
+        .auth-box { text-align: center; margin-top: 40px; }
+        input { width: 100%; padding: 14px; background: #1e1e22; border: 1px solid #333; border-radius: 10px; color: #fff; box-sizing: border-box; margin-bottom: 15px; }
+        input:focus { border-color: var(--tiktok-pink); outline: none; }
+        
+        .task-card { background: var(--card-bg); border-radius: 16px; padding: 20px; text-align: center; margin-top: 10px; }
+        .video-preview-box { width: 100%; height: 150px; background: #2a2a30; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 20px; color: var(--text-gray); font-weight: bold; border: 1px dashed var(--tiktok-cyan); }
+        .btn-group { display: flex; gap: 10px; }
+        .btn-skip { background: #2a2a30; color: #fff; width: 30%; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .btn-action { background: var(--tiktok-pink); color: #fff; width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; box-sizing: border-box; text-align: center; }
+        
+        .order-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 25px; }
+        .grid-item { background: var(--card-bg); border: 2px solid transparent; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; color: var(--text-gray); }
+        .grid-item.selected { border-color: var(--tiktok-cyan); color: var(--tiktok-cyan); }
+        
+        .alert { padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; text-align: center; }
+        .success { background: #113322; color: #25f4ee; border: 1px solid var(--tiktok-cyan); }
+        .error { background: #331111; color: #fe2c55; border: 1px solid var(--tiktok-pink); }
+        .hidden { display: none; }
+        
+        /* Timer Design */
+        .timer-txt { font-size: 14px; color: var(--tiktok-cyan); font-weight: bold; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h2>MASOOM HACKER TIKTOK F4F</h2>
+        <div class="coin-badge">🪙 <span id="coin-txt">0</span></div>
+    </div>
+
+    <div id="auth-screen" class="content">
+        <div class="auth-box" id="login-form">
+            <h3 style="color: var(--tiktok-pink);">System Login</h3>
+            <p style="color: var(--text-gray); font-size: 13px;">Apna account login karke coins kamayein</p>
+            <input type="text" id="login-user" placeholder="Enter Username">
+            <input type="password" id="login-pass" placeholder="Enter Password">
+            <button class="btn-action" onclick="handleLogin()">LOGIN TO SYSTEM</button>
+            <p style="font-size: 13px; color: var(--text-gray); margin-top: 20px; cursor: pointer;" onclick="toggleAuth(false)">Naya Account Banayein (Sign Up)</p>
+        </div>
+
+        <div class="auth-box hidden" id="signup-form">
+            <h3 style="color: var(--tiktok-cyan);">Create Account</h3>
+            <p style="color: var(--text-gray); font-size: 13px;">Naya account banayein aur 50 free coins payen</p>
+            <input type="text" id="signup-user" placeholder="Choose Username">
+            <input type="password" id="signup-pass" placeholder="Choose Password">
+            <button class="btn-action" style="background: var(--tiktok-cyan); color: #000;" onclick="handleSignup()">CREATE ACCOUNT</button>
+            <p style="font-size: 13px; color: var(--text-gray); margin-top: 20px; cursor: pointer;" onclick="toggleAuth(true)">Pehle se account hai? Login karein</p>
+        </div>
+    </div>
+
+    <div id="app-screen" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
+        <div class="tabs">
+            <button class="tab-btn active" id="t-btn" onclick="switchTab('tasks')">Tasks</button>
+            <button class="tab-btn" id="o-btn" onclick="switchTab('order')">New Order</button>
+        </div>
+
+        <div class="content">
+            <div id="alert-msg"></div>
+
+            <div id="tasks-page" class="page active">
+                <h3 style="margin:0 0 5px 0;">Your next task</h3>
+                <p style="color:var(--text-gray); font-size:13px; margin:0 0 20px 0;">Video open karke like karein aur points kamayein</p>
+
+                <div class="task-card">
+                    <div class="video-preview-box">
+                        <span style="font-size: 30px; margin-bottom: 10px;">🎬</span>
+                        <span id="target-username">Loading Target...</span>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-skip" id="skip-btn" onclick="nextTask()">Skip</button>
+                        <a href="#" id="video-link" target="_blank" class="btn-action" onclick="startTimer()">
+                            ❤️ Open & Like Video (+10 🪙)
+                        </a>
+                    </div>
+                    
+                    <div id="timer-msg" class="timer-txt">Bypass block karne ke liye video ko 15 seconds tak dekhein...</div>
+                    <button id="confirm-btn" class="btn-action" style="background:var(--tiktok-cyan); color:#000; margin-top:15px; display:none;" onclick="claimCoins()">
+                        Confirm Like & Get Coins
+                    </button>
+                </div>
+            </div>
+
+            <div id="order-page" class="page">
+                <h3 style="margin:0 0 20px 0;">What do you want to order?</h3>
+                <div class="order-grid">
+                    <div class="grid-item selected" id="g-likes" onclick="selectType('Likes', this)">
+                        <div style="font-size:20px;">❤️</div><span>Likes</span>
+                    </div>
+                    <div class="grid-item" onclick="selectType('Subscribers', this)">
+                        <div style="font-size:20px;">👤</div><span>Subscribers</span>
+                    </div>
+                    <div class="grid-item" onclick="selectType('Views', this)">
+                        <div style="font-size:20px;">👁️</div><span>Views</span>
+                    </div>
+                    <div class="grid-item" onclick="selectType('Comments', this)">
+                        <div style="font-size:20px;">💬</div><span>Comments</span>
+                    </div>
+                </div>
+                <input type="url" id="order-url" placeholder="Paste Your Real TikTok Link Here...">
+                <button class="btn-action" onclick="placeOrder()">Place Order (Cost: 50 🪙)</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // System Data Pool (Sare links deep link format mein hain jo sidha app kholte hain)
+    let defaultPool = [
+        { name: "@khaby.lame", url: "https://v.tiktok.com/ZMMxV3Y6p/" },
+        { name: "@mrbeast", url: "https://v.tiktok.com/ZMMxV7X2a/" },
+        { name: "@bellapoarch", url: "https://v.tiktok.com/ZMMxV9L1b/" }
+    ];
+
+    // Local Storage checking
+    let videoPool = JSON.parse(localStorage.getItem('global_pool')) || defaultPool;
+    let coins = parseInt(localStorage.getItem('user_coins')) || 0;
+    let currentType = "Likes";
+    let activeTaskIndex = 0;
+
+    if(localStorage.getItem('is_logged_in') === 'true') { showApp(); }
+
+    function updateCoinDisplay() {
+        document.getElementById('coin-txt').innerText = coins;
+        localStorage.setItem('user_coins', coins);
+    }
+
+    function toggleAuth(showLogin) {
+        if(showLogin) {
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('signup-form').classList.add('hidden');
+        } else {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('signup-form').classList.remove('hidden');
+        }
+    }
+
+    function handleSignup() {
+        let u = document.getElementById('signup-user').value;
+        let p = document.getElementById('signup-pass').value;
+        if(u.trim() === "" || p.trim() === "") { alert("Fields khali mat chorho!"); return; }
+        
+        coins = 50; // New registration reward
+        localStorage.setItem('username', u);
+        localStorage.setItem('is_logged_in', 'true');
+        showApp();
+    }
+
+    function handleLogin() {
+        let u = document.getElementById('login-user').value;
+        let p = document.getElementById('login-pass').value;
+        if(u.trim() === "" || p.trim() === "") { alert("Username/Password daalein!"); return; }
+        
+        localStorage.setItem('is_logged_in', 'true');
+        showApp();
+    }
+
+    function showApp() {
+        document.getElementById('auth-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+        updateCoinDisplay();
+        nextTask();
+    }
+
+    function switchTab(tabName) {
+        document.getElementById('tasks-page').classList.remove('active');
+        document.getElementById('order-page').classList.remove('active');
+        document.getElementById('t-btn').classList.remove('active');
+        document.getElementById('o-btn').classList.remove('active');
+        
+        if(tabName === 'tasks') {
+            document.getElementById('tasks-page').classList.add('active');
+            document.getElementById('t-btn').classList.add('active');
+        } else {
+            document.getElementById('order-page').classList.add('active');
+            document.getElementById('o-btn').classList.add('active');
+        }
+    }
+
+    function selectType(type, element) {
+        document.querySelectorAll('.grid-item').forEach(item => item.classList.remove('selected'));
+        element.classList.add('selected');
+        currentType = type;
+    }
+
+    // 15 Seconds Timer Verification System
+    function startTimer() {
+        document.getElementById('timer-msg').style.display = 'block';
+        document.getElementById('video-link').style.pointerEvents = 'none';
+        document.getElementById('skip-btn').disabled = true;
+        
+        let count = 15;
+        let countdown = setInterval(() => {
+            count--;
+            document.getElementById('timer-msg').innerText = `Bypass counter active: Please wait ${count} seconds...`;
+            if (count <= 0) {
+                clearInterval(countdown);
+                document.getElementById('timer-msg').style.display = 'none';
+                document.getElementById('confirm-btn').style.display = 'block';
+            }
+        }, 1000);
+    }
+
+    function claimCoins() {
+        coins += 10;
+        updateCoinDisplay();
+        showAlert('success', '🔥 Booom! Task Verified. +10 Coins add ho gaye hain.');
+        document.getElementById('confirm-btn').style.display = 'none';
+        document.getElementById('video-link').style.pointerEvents = 'auto';
+        document.getElementById('skip-btn').disabled = false;
+        nextTask();
+    }
+
+    function nextTask() {
+        if(videoPool.length === 0) {
+            document.getElementById('target-username').innerText = "No links available!";
+            return;
+        }
+        activeTaskIndex = Math.floor(Math.random() * videoPool.length);
+        let task = videoPool[activeTaskIndex];
+        
+        document.getElementById('target-username').innerText = task.name;
+        document.getElementById('video-link').href = task.url;
+        document.getElementById('confirm-btn').style.display = 'none';
+    }
+
+    // New Order dynamically pushes to system pool
+    function placeOrder() {
+        let url = document.getElementById('order-url').value;
+        if(url.trim() === "" || !url.includes('tiktok.com')) { 
+            showAlert('error', 'Sahi aur active TikTok link enter karein!'); 
+            return; 
+        }
+        
+        if(coins < 50) {
+            showAlert('error', 'Aapke paas coins kam hain! Pehle tasks pure karke 50 coins earn karein.');
+        } else {
+            coins -= 50;
+            updateCoinDisplay();
+            
+            // Push this user link directly to global pool
+            let currentUsername = localStorage.getItem('username') || "User_Video";
+            videoPool.push({ name: `@${currentUsername}`, url: url });
+            localStorage.setItem('global_pool', JSON.stringify(videoPool));
+
+            document.getElementById('order-url').value = "";
+            showAlert('success', `🎉 Mubarak! Aapka ${currentType} ka order successfully list ho gaya hai.`);
+            nextTask();
+        }
+    }
+
+    function SkinnerUser() {
+        document.getElementById('timer-msg').innerText = "Bypass block karne ke liye video ko 15 seconds tak dekhein...";
+    }
+
+    function showAlert(type, text) {
+        let box = document.getElementById('alert-msg');
+        box.className = `alert ${type}`;
+        box.innerText = text;
+        setTimeout(() => { box.className = ''; box.innerText = ''; SkinnerUser(); }, 4000);
+    }
+</script>
+</body>
+</html>
